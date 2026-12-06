@@ -14,7 +14,7 @@ Run with Node 22.18 or later:
 node main.ts
 ```
 
-The program uses headless Chromium at `/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome` and writes only `/output/entry.png`. Set `OUTPUT_DIR` for a different output directory, or `CHROMIUM_PATH` to select another Chromium executable. Temporary HTML and browser profiles are removed after rendering.
+The program copies the committed `cat.png` to `/output/entry.png` using only Node standard library APIs, sets its permissions to 0644, and verifies its PNG header, dimensions, and size. Set `MAKEFUN_OUTPUT_DIR` for a different output directory. The source SVG remains documented in `main.ts`; `cat.png` was rasterized from it locally with headless Chromium at build time. No browser or network access is required at runtime, and asset lookup works from any working directory.
 
 Verified: 1024 × 1024 PNG, 468,577 bytes. Two independent renders were byte-identical (SHA-256 `aa4a503fa35a4ae69f10d572a8776eecd7c55f772ecda69d0426bdfea1f44a86`). The output has been visually inspected.
 
